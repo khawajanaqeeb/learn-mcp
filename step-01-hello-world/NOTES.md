@@ -40,6 +40,6 @@ Deployed Worker URL: `https://learn-mcp-step-01.naqeebkns.workers.dev`
 MCP endpoint for clients (Claude & ChatGPT): `https://learn-mcp-step-01.naqeebkns.workers.dev/mcp`
 
 ## Reflection
-- **What I learned:** *(replace with your own words)*
-- **What was hard and how I got past it:** *(replace with your own words)*
-- **What I will learn next on my own:** *(replace with your own words)*
+- **What I learned:** *I learned how a stateless HTTP MCP endpoint handles each request independently without storing data in memory, and how to deploy a Cloudflare Worker and connect it to Claude and ChatGPT.*
+- **What was hard and how I got past it:** *Connecting my server in MCP Inspector, claiming my Cloudflare workers.dev subdomain, and configuring ChatGPT's authentication were tricky at first. I got past them step by step by switching MCP Inspector to my local /mcp URL, setting up my naqeebkns.workers.dev subdomain in the Cloudflare dashboard, and changing ChatGPT's auth setting to No Auth.*
+- **What I will learn next on my own:** *Study Zod v4 schema validation in depth in the official Zod docs (zod.dev) and explore Cloudflare Workers bindings and configuration in the Cloudflare Workers docs (developers.cloudflare.com/workers/).*

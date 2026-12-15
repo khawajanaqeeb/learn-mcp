@@ -1,0 +1,23 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-06",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-14",
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-06.naqeebkns.workers.dev"
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-06-auth",
+			"database_id": "aea40780-e379-41bc-b4b7-1801cf2c0227",
+			"migrations_dir": "migrations"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "c6f019989ab042f8bae493c4dc2cf08f"
+		}
+	]
+}

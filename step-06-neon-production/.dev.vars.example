@@ -1,0 +1,7 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+# Owner role connection string (for running migrations only, never used by the Worker in prod)
+DATABASE_URL=postgresql://neondb_owner:password@ep-example.region.aws.neon.tech/neondb?sslmode=require
+# Least-privilege connector role connection string (NOBYPASSRLS, used locally & by Hyperdrive)
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-example.region.aws.neon.tech/neondb?sslmode=require

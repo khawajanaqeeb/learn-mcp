@@ -1,0 +1,9 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+# Shared-tier Neon database (owner for migrations, connector for local dev/tests)
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+# Dedicated enterprise-tier Neon database (owner for migrations, connector for local dev/tests)
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@ep-enterprise.region.aws.neon.tech/neondb?sslmode=require
+ENTERPRISE_CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-enterprise.region.aws.neon.tech/neondb?sslmode=require

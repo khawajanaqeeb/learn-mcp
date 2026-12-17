@@ -1,0 +1,14 @@
+# Copy this file to .dev.vars for local development. Never commit .dev.vars.
+BETTER_AUTH_SECRET=replace-with-a-random-32-byte-secret
+BETTER_AUTH_URL=http://127.0.0.1:8787
+# Set to 1 in local tests/CI to use the offline deterministic embedder
+USE_TEST_EMBEDDER=1
+# Shared-tier Neon database (owner for migrations, connector for local dev/tests)
+DATABASE_URL=postgresql://neondb_owner:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-shared.region.aws.neon.tech/neondb?sslmode=require
+# Dedicated enterprise-tier Neon database (owner for migrations, connector for local dev/tests)
+ENTERPRISE_DATABASE_URL=postgresql://neondb_owner:password@ep-enterprise.region.aws.neon.tech/neondb?sslmode=require
+ENTERPRISE_CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@ep-enterprise.region.aws.neon.tech/neondb?sslmode=require
+# Workers AI REST token for local `npm run embed` (named WORKERS_AI_API_TOKEN so wrangler/cf never uses it for deploys)
+WORKERS_AI_API_TOKEN=replace-with-workers-ai-read-token
+WORKERS_AI_ACCOUNT_ID=replace-with-your-cloudflare-account-id

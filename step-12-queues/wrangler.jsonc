@@ -1,0 +1,71 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-12",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-22",
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-12.naqeebkns.workers.dev"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-12-order-imports"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-12-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-12-order-imports-dlq"
+			},
+			{
+				"queue": "learn-mcp-step-12-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 1
+			}
+		]
+	},
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-12-auth",
+			"database_id": "5555a2d1-b50f-405f-9ce1-45ed16168ea2",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_CACHE",
+			"id": "375a14103eb94021aad0502c6521703d"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "32a34585cd3a4aa6a05b837a3e6d7d5d"
+		}
+	]
+}

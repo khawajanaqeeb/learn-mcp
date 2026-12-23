@@ -1,0 +1,78 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-13",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-23",
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-13.naqeebkns.workers.dev"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-13-order-imports"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-13-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-13-order-imports-dlq"
+			},
+			{
+				"queue": "learn-mcp-step-13-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 1
+			}
+		]
+	},
+	"workflows": [
+		{
+			"name": "learn-mcp-step-13-sales-report",
+			"binding": "SALES_REPORT_WORKFLOW",
+			"class_name": "GenerateSalesReportWorkflow"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-13-auth",
+			"database_id": "972b4bc5-3cea-4e3f-aa71-abbe4af0c380",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_CACHE",
+			"id": "63fec506fcfd471391ee12d207761895"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "f06b73612ea645b08c1bcbed00c6f1b5"
+		}
+	]
+}

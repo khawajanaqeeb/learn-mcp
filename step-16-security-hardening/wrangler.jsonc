@@ -1,0 +1,88 @@
+{
+	"$schema": "node_modules/wrangler/config-schema.json",
+	"name": "learn-mcp-step-16",
+	"main": "src/index.ts",
+	"compatibility_date": "2026-12-25",
+	"vars": {
+		"BETTER_AUTH_URL": "https://learn-mcp-step-16.naqeebkns.workers.dev"
+	},
+	"ai": {
+		"binding": "AI"
+	},
+	"durable_objects": {
+		"bindings": [
+			{
+				"name": "USER_STATE",
+				"class_name": "UserState"
+			}
+		]
+	},
+	"migrations": [
+		{
+			"tag": "v1",
+			"new_sqlite_classes": [
+				"UserState"
+			]
+		}
+	],
+	"queues": {
+		"producers": [
+			{
+				"binding": "ORDER_IMPORTS_QUEUE",
+				"queue": "learn-mcp-step-16-order-imports"
+			},
+			{
+				"binding": "EVENTS_QUEUE",
+				"queue": "learn-mcp-step-16-events"
+			}
+		],
+		"consumers": [
+			{
+				"queue": "learn-mcp-step-16-order-imports",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 3,
+				"dead_letter_queue": "learn-mcp-step-16-order-imports-dlq"
+			},
+			{
+				"queue": "learn-mcp-step-16-order-imports-dlq",
+				"max_batch_size": 10,
+				"max_batch_timeout": 5,
+				"max_retries": 1
+			},
+			{
+				"queue": "learn-mcp-step-16-events",
+				"max_batch_size": 10,
+				"max_batch_timeout": 2,
+				"max_retries": 3
+			}
+		]
+	},
+	"workflows": [
+		{
+			"name": "learn-mcp-step-16-sales-report",
+			"binding": "SALES_REPORT_WORKFLOW",
+			"class_name": "GenerateSalesReportWorkflow"
+		}
+	],
+	"d1_databases": [
+		{
+			"binding": "AUTH_DB",
+			"database_name": "learn-mcp-step-13-auth",
+			"database_id": "972b4bc5-3cea-4e3f-aa71-abbe4af0c380",
+			"migrations_dir": "migrations"
+		}
+	],
+	"kv_namespaces": [
+		{
+			"binding": "TENANT_CACHE",
+			"id": "e3dcd5fb9c7c4b86beb42f7192399f22"
+		}
+	],
+	"hyperdrive": [
+		{
+			"binding": "HYPERDRIVE",
+			"id": "121ab9ebc5e54fee8055bcbc5ccb13aa"
+		}
+	]
+}

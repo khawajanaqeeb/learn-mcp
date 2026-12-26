@@ -1,0 +1,49 @@
+name: Step 17 CI — Tests, Architecture Check & Eval Validation
+
+on:
+  push:
+    paths:
+      - "step-17-testing-and-observability/**"
+      - ".github/workflows/step-17-ci.yml"
+  pull_request:
+    paths:
+      - "step-17-testing-and-observability/**"
+      - ".github/workflows/step-17-ci.yml"
+  workflow_dispatch:
+
+jobs:
+  verify:
+    runs-on: ubuntu-latest
+    defaults:
+      run:
+        working-directory: step-17-testing-and-observability
+
+    steps:
+      - name: Checkout repository
+        uses: actions/checkout@v4
+
+      - name: Setup Node.js 22
+        uses: actions/setup-node@v4
+        with:
+          node-version: "22"
+          cache: "npm"
+          cache-dependency-path: step-17-testing-and-observability/package-lock.json
+
+      - name: Install dependencies
+        run: npm ci
+
+      - name: Architecture boundary check (ARCHITECTURE.md)
+        run: npm run check:arch
+
+      - name: TypeScript typecheck
+        run: npx tsc --noEmit
+
+      - name: Validate 30-prompt eval dataset
+        run: npm run evals
+
+      - name: Run unit, MCP integration & cross-tenant isolation tests (Workers runtime)
+        env:
+          BETTER_AUTH_SECRET: ci-test-secret-0123456789abcdef0123456789abcdef
+          REQUEST_STATE_SECRET: ci-state-secret-0123456789abcdef0123456789abcdef
+          CLOUDFLARE_HYPERDRIVE_LOCAL_CONNECTION_STRING_HYPERDRIVE: postgres://ci:ci@127.0.0.1:5432/ci
+        run: npx vitest run test/observability-and-integration.test.ts

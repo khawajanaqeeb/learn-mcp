@@ -1,0 +1,22 @@
+[
+  { "id": "D01", "prompt": "How did we do last quarter?", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "quarter" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": "D02", "prompt": "Give me an executive KPI overview for this month.", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "month" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": "D03", "prompt": "Show our all-time sales KPIs and my current draft status.", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "all" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": "D04", "prompt": "How are our year-to-date revenue and average order value looking?", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "year" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": "D05", "prompt": "Show me a bar chart of paid revenue by month.", "expectedTool": "get_sales_summary", "expectedArgs": { "groupBy": "month" }, "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": "D06", "prompt": "Which products are driving the most paid revenue? Visualize it.", "expectedTool": "get_sales_summary", "expectedArgs": { "groupBy": "product" }, "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": "D07", "prompt": "Compare our top customers by paid revenue in a chart.", "expectedTool": "get_sales_summary", "expectedArgs": { "groupBy": "customer" }, "expectedWidget": "ui://stockroom/sales-chart.html" },
+  { "id": "D08", "prompt": "Show me all pending orders in an interactive table.", "expectedTool": "list_orders", "expectedArgs": { "status": "pending" }, "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": "D09", "prompt": "Filter paid orders for Karachi Foods in a table.", "expectedTool": "list_orders", "expectedArgs": { "status": "paid", "customerName": "Karachi Foods" }, "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": "D10", "prompt": "Show orders containing SKU-RICE-10.", "expectedTool": "list_orders", "expectedArgs": { "productSku": "SKU-RICE-10" }, "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": "D11", "prompt": "Open the order entry form so I can submit a new order.", "expectedTool": "open_order_form", "expectedArgs": {}, "expectedWidget": "ui://stockroom/order-form.html" },
+  { "id": "D12", "prompt": "I want to pick a customer and products interactively to place an order.", "expectedTool": "open_order_form", "expectedArgs": {}, "expectedWidget": "ui://stockroom/order-form.html" },
+  { "id": "D13", "prompt": "Generate our 2026 annual sales report with a live progress card.", "expectedTool": "generate_sales_report", "expectedArgs": { "reportYear": 2026 }, "expectedWidget": "ui://stockroom/task-status.html" },
+  { "id": "D14", "prompt": "Check the live status of report run rpt_2026_01.", "expectedTool": "get_report_status", "expectedArgs": { "runId": "rpt_2026_01" }, "expectedWidget": "ui://stockroom/task-status.html" },
+  { "id": "D15", "prompt": "Compose a dashboard view with KPI cards and a revenue chart for our quarterly board meeting.", "expectedTool": "compose_sales_view", "expectedArgs": { "widgets": ["kpi-dashboard", "sales-chart"] }, "expectedWidget": null },
+  { "id": "D16", "prompt": "Plan a multi-widget screen showing KPI overview and pending orders.", "expectedTool": "compose_sales_view", "expectedArgs": { "widgets": ["kpi-dashboard", "orders-table"] }, "expectedWidget": null },
+  { "id": "D17", "prompt": "Check pending imports and my draft order alongside this quarter's KPIs.", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "quarter" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" },
+  { "id": "D18", "prompt": "What are the latest domain events for my company?", "expectedTool": "list_recent_events", "expectedArgs": {}, "expectedWidget": null },
+  { "id": "D19", "prompt": "Show me recent paid orders from December 2026.", "expectedTool": "list_orders", "expectedArgs": { "status": "paid", "startDate": "2026-12-01" }, "expectedWidget": "ui://stockroom/orders-table.html" },
+  { "id": "D20", "prompt": "Prepare our monthly sales review with KPIs, monthly chart, and pending orders.", "expectedTool": "get_sales_dashboard", "expectedArgs": { "period": "month" }, "expectedWidget": "ui://stockroom/kpi-dashboard.html" }
+]

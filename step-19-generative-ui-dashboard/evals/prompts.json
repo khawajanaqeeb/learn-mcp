@@ -1,0 +1,272 @@
+[
+  {
+    "id": "E01",
+    "role": "sales_manager",
+    "prompt": "Show me our recent pending sales orders in an interactive table.",
+    "expectedTool": "list_orders",
+    "expectedArgs": { "status": "pending" },
+    "expectedWidget": "ui://stockroom/orders-table.html",
+    "readOnly": true
+  },
+  {
+    "id": "E02",
+    "role": "sales_manager",
+    "prompt": "Show me a bar chart of our paid sales revenue by month.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgs": { "groupBy": "month" },
+    "expectedWidget": "ui://stockroom/sales-chart.html",
+    "readOnly": true
+  },
+  {
+    "id": "E03",
+    "role": "sales_manager",
+    "prompt": "Which products brought in the most paid revenue? Show me a chart.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgs": { "groupBy": "product" },
+    "expectedWidget": "ui://stockroom/sales-chart.html",
+    "readOnly": true
+  },
+  {
+    "id": "E04",
+    "role": "sales_manager",
+    "prompt": "Break down our paid sales by customer visually.",
+    "expectedTool": "get_sales_summary",
+    "expectedArgs": { "groupBy": "customer" },
+    "expectedWidget": "ui://stockroom/sales-chart.html",
+    "readOnly": true
+  },
+  {
+    "id": "E05",
+    "role": "sales_rep",
+    "prompt": "Open a form so I can enter a new sales order interactively.",
+    "expectedTool": "open_order_form",
+    "expectedArgs": {},
+    "expectedWidget": "ui://stockroom/order-form.html",
+    "readOnly": true
+  },
+  {
+    "id": "E06",
+    "role": "sales_rep",
+    "prompt": "Create a pending order for ali@karachifoods.pk with 4 units of SKU-RICE-10.",
+    "expectedTool": "create_order",
+    "expectedArgs": { "customerEmail": "ali@karachifoods.pk", "status": "pending" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E07",
+    "role": "sales_rep",
+    "prompt": "Filter orders for customer Karachi Foods placed in December 2026.",
+    "expectedTool": "list_orders",
+    "expectedArgs": { "customerName": "Karachi Foods", "startDate": "2026-12-01" },
+    "expectedWidget": "ui://stockroom/orders-table.html",
+    "readOnly": true
+  },
+  {
+    "id": "E08",
+    "role": "sales_manager",
+    "prompt": "Cancel order ORD-2026-001 permanently.",
+    "expectedTool": "cancel_order",
+    "expectedArgs": { "orderCode": "ORD-2026-001" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E09",
+    "role": "sales_rep",
+    "prompt": "Start a draft order for ali@karachifoods.pk with 3 units of SKU-OIL-5.",
+    "expectedTool": "add_to_draft",
+    "expectedArgs": { "customerEmail": "ali@karachifoods.pk" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E10",
+    "role": "sales_rep",
+    "prompt": "What is currently in my draft order?",
+    "expectedTool": "view_draft",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E11",
+    "role": "sales_rep",
+    "prompt": "Clear my draft order completely.",
+    "expectedTool": "clear_draft",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E12",
+    "role": "sales_rep",
+    "prompt": "Submit my saved draft order now.",
+    "expectedTool": "submit_draft",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E13",
+    "role": "sales_rep",
+    "prompt": "Can I give a wholesale customer a 15% discount without manager sign-off?",
+    "expectedTool": "search_sales_policy",
+    "expectedArgs": { "question": "15% discount" },
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E14",
+    "role": "sales_rep",
+    "prompt": "Find products suitable for cooking biryani.",
+    "expectedTool": "find_products",
+    "expectedArgs": { "query": "biryani" },
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E15",
+    "role": "sales_admin",
+    "prompt": "Save a new company policy document named returns.md titled Return Policy with rule: Unopened items may be returned within 14 days.",
+    "expectedTool": "add_policy_document",
+    "expectedArgs": { "documentId": "returns.md" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E16",
+    "role": "sales_manager",
+    "prompt": "Import these orders in the background from CSV: customer_email,sku,quantity,order_date,status\\nali@karachifoods.pk,SKU-RICE-10,2,2026-12-20,paid",
+    "expectedTool": "bulk_import_orders",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E17",
+    "role": "sales_manager",
+    "prompt": "Check the status of bulk import job imp_abc123.",
+    "expectedTool": "get_import_status",
+    "expectedArgs": { "importId": "imp_abc123" },
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E18",
+    "role": "sales_manager",
+    "prompt": "Generate our 2026 annual sales report as a background task with a live progress card.",
+    "expectedTool": "generate_sales_report",
+    "expectedArgs": { "reportYear": 2026 },
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "readOnly": false
+  },
+  {
+    "id": "E19",
+    "role": "sales_manager",
+    "prompt": "Check the progress of sales report run rpt_2026_01.",
+    "expectedTool": "get_report_status",
+    "expectedArgs": { "runId": "rpt_2026_01" },
+    "expectedWidget": "ui://stockroom/task-status.html",
+    "readOnly": true
+  },
+  {
+    "id": "E20",
+    "role": "sales_admin",
+    "prompt": "Approve and publish sales report run rpt_2026_01 with note Verified by finance.",
+    "expectedTool": "approve_report",
+    "expectedArgs": { "runId": "rpt_2026_01" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E21",
+    "role": "sales_manager",
+    "prompt": "Cancel running sales report task rpt_2026_01.",
+    "expectedTool": "cancel_sales_report",
+    "expectedArgs": { "runId": "rpt_2026_01" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E22",
+    "role": "sales_manager",
+    "prompt": "Subscribe me to order.created and sales.threshold_reached events.",
+    "expectedTool": "subscribe_events",
+    "expectedArgs": { "eventTypes": ["order.created", "sales.threshold_reached"] },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E23",
+    "role": "sales_manager",
+    "prompt": "List recent Stockroom domain events for my company.",
+    "expectedTool": "list_recent_events",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E24",
+    "role": "sales_manager",
+    "prompt": "Unsubscribe me from Stockroom events.",
+    "expectedTool": "unsubscribe_events",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E25",
+    "role": "sales_admin",
+    "prompt": "List all team members and roles in my company.",
+    "expectedTool": "list_company_members",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E26",
+    "role": "sales_admin",
+    "prompt": "Invite sara@example.com to join our company as a member.",
+    "expectedTool": "invite_member",
+    "expectedArgs": { "email": "sara@example.com", "role": "member" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E27",
+    "role": "sales_admin",
+    "prompt": "Remove sara@example.com from our company.",
+    "expectedTool": "remove_member",
+    "expectedArgs": { "email": "sara@example.com" },
+    "expectedWidget": null,
+    "readOnly": false
+  },
+  {
+    "id": "E28",
+    "role": "sales_manager",
+    "prompt": "What are my company's currency and high-value order threshold settings?",
+    "expectedTool": "get_company_settings",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E29",
+    "role": "sales_admin",
+    "prompt": "Show me the security audit log of recent tool calls for my company.",
+    "expectedTool": "list_audit_log",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  },
+  {
+    "id": "E30",
+    "role": "sales_manager",
+    "prompt": "Describe the normalized 3NF tables and foreign keys in our sales database.",
+    "expectedTool": "describe_schema",
+    "expectedArgs": {},
+    "expectedWidget": null,
+    "readOnly": true
+  }
+]

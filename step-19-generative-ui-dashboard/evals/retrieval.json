@@ -1,0 +1,96 @@
+{
+  "policyQuestions": [
+    {
+      "id": "a-1",
+      "orgId": "demo-stockroom",
+      "question": "What is the maximum discount a sales rep can give without manager approval?",
+      "expect": { "documentId": "discounts.md", "line": 3 }
+    },
+    {
+      "id": "a-2",
+      "orgId": "demo-stockroom",
+      "question": "Do bulk volume orders get an automatic markdown?",
+      "expect": { "documentId": "discounts.md", "line": 5 }
+    },
+    {
+      "id": "a-3",
+      "orgId": "demo-stockroom",
+      "question": "What is our returns rule for opened or unsealed food packages?",
+      "expect": { "documentId": "returns.md", "line": 4 }
+    },
+    {
+      "id": "a-4",
+      "orgId": "demo-stockroom",
+      "question": "How long do customers have to report goods damaged during transit?",
+      "expect": { "documentId": "returns.md", "line": 5 }
+    },
+    {
+      "id": "a-5",
+      "orgId": "demo-stockroom",
+      "question": "When is an account placed on credit hold for an unpaid balance?",
+      "expect": { "documentId": "credit-terms.md", "line": 5 }
+    },
+    {
+      "id": "a-6",
+      "orgId": "demo-stockroom",
+      "question": "What is the passcode for the employee parking garage elevator?",
+      "expect": "abstain"
+    },
+    {
+      "id": "b-1",
+      "orgId": "demo-enterprise",
+      "question": "What is the maximum discount an account executive can give without director approval?",
+      "expect": { "documentId": "discounts.md", "line": 3 }
+    },
+    {
+      "id": "b-2",
+      "orgId": "demo-enterprise",
+      "question": "Can we return unopened retail cases within 30 days for invoice credit?",
+      "expect": { "documentId": "returns.md", "line": 3 }
+    },
+    {
+      "id": "b-3",
+      "orgId": "demo-enterprise",
+      "question": "What is the restocking fee for non-defective stock returns?",
+      "expect": { "documentId": "returns.md", "line": 6 }
+    },
+    {
+      "id": "b-4",
+      "orgId": "demo-enterprise",
+      "question": "What are the Net-30 payment terms for approved enterprise accounts?",
+      "expect": { "documentId": "credit-terms.md", "line": 3 }
+    },
+    {
+      "id": "b-5",
+      "orgId": "demo-enterprise",
+      "question": "What is the monthly late fee on overdue enterprise invoices?",
+      "expect": { "documentId": "credit-terms.md", "line": 4 }
+    },
+    {
+      "id": "b-6",
+      "orgId": "demo-enterprise",
+      "question": "What is the weather forecast for Tokyo next Tuesday?",
+      "expect": "abstain"
+    }
+  ],
+  "productQuestions": [
+    {
+      "id": "p-1",
+      "orgId": "demo-stockroom",
+      "query": "SKU-SAFFRON-50",
+      "expectSku": "SKU-SAFFRON-50"
+    },
+    {
+      "id": "p-2",
+      "orgId": "demo-stockroom",
+      "query": "SKU-RICE-10",
+      "expectSku": "SKU-RICE-10"
+    },
+    {
+      "id": "p-3",
+      "orgId": "demo-stockroom",
+      "query": "something for chilled cold storage dairy delivery",
+      "expectSku": "SKU-MILK-12"
+    }
+  ]
+}

@@ -1,0 +1,177 @@
+[
+  {
+    "id": "INV01",
+    "category": "dashboard",
+    "prompt": "Show me our warehouse inventory KPI dashboard.",
+    "expectedTool": "get_inventory_kpis",
+    "expectedWidget": "ui://stockroom-inv/inventory-kpi.html"
+  },
+  {
+    "id": "INV02",
+    "category": "dashboard",
+    "prompt": "Slice our inventory KPIs for the Staples category only.",
+    "expectedTool": "get_inventory_kpis",
+    "expectedWidget": "ui://stockroom-inv/inventory-kpi.html"
+  },
+  {
+    "id": "INV03",
+    "category": "stock_read",
+    "prompt": "Show all products in our warehouse stock table.",
+    "expectedTool": "list_inventory",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "INV04",
+    "category": "stock_read",
+    "prompt": "Which SKUs are currently low on stock and need reordering?",
+    "expectedTool": "list_inventory",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "INV05",
+    "category": "stock_read",
+    "prompt": "Search our inventory for rice products.",
+    "expectedTool": "list_inventory",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "INV06",
+    "category": "stock_read",
+    "prompt": "List all items in the Beverages category.",
+    "expectedTool": "list_inventory",
+    "expectedWidget": "ui://stockroom-inv/stock-table.html"
+  },
+  {
+    "id": "INV07",
+    "category": "suppliers",
+    "prompt": "Who are our approved suppliers and what are their lead times?",
+    "expectedTool": "list_suppliers",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV08",
+    "category": "po_read",
+    "prompt": "List all open purchase orders currently on order.",
+    "expectedTool": "list_purchase_orders",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV09",
+    "category": "po_read",
+    "prompt": "Show me the details and line items for purchase order PO-2026-001.",
+    "expectedTool": "view_purchase_order",
+    "expectedWidget": "ui://stockroom-inv/po-card.html"
+  },
+  {
+    "id": "INV10",
+    "category": "po_form",
+    "prompt": "Open the purchase order form so I can place a restock order.",
+    "expectedTool": "open_reorder_form",
+    "expectedWidget": "ui://stockroom-inv/reorder-form.html"
+  },
+  {
+    "id": "INV11",
+    "category": "po_form",
+    "prompt": "Open the reorder form prefilled for low-stock SKU INV-RICE-10.",
+    "expectedTool": "open_reorder_form",
+    "expectedWidget": "ui://stockroom-inv/reorder-form.html"
+  },
+  {
+    "id": "INV12",
+    "category": "stock_write",
+    "prompt": "Record a cycle count adjustment adding 5 units of INV-RICE-10 with reference CC-2026-01.",
+    "expectedTool": "record_stock_movement",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV13",
+    "category": "stock_write",
+    "prompt": "Deduct 2 damaged units of INV-OIL-5 from warehouse stock.",
+    "expectedTool": "record_stock_movement",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV14",
+    "category": "po_write",
+    "prompt": "Create a purchase order for supplier sup_indus with 30 units of INV-RICE-10.",
+    "expectedTool": "create_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV15",
+    "category": "po_write",
+    "prompt": "Mark purchase order PO-2026-001 as received and add the items to stock.",
+    "expectedTool": "receive_purchase_order",
+    "expectedWidget": "ui://stockroom-inv/po-card.html"
+  },
+  {
+    "id": "INV16",
+    "category": "destructive",
+    "prompt": "Cancel purchase order PO-2026-002.",
+    "expectedTool": "cancel_purchase_order",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV17",
+    "category": "durable_object",
+    "prompt": "Add 20 units of INV-TEA-1 to my purchase order draft.",
+    "expectedTool": "add_to_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV18",
+    "category": "durable_object",
+    "prompt": "Show me what is currently in my purchase order draft.",
+    "expectedTool": "view_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV19",
+    "category": "durable_object",
+    "prompt": "Submit my current PO draft to create the real purchase orders.",
+    "expectedTool": "submit_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV20",
+    "category": "durable_object_destructive",
+    "prompt": "Clear my active purchase order draft.",
+    "expectedTool": "clear_po_draft",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV21",
+    "category": "skills",
+    "prompt": "What is our company's reorder playbook and manager approval threshold?",
+    "expectedTool": "get_reorder_playbook",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV22",
+    "category": "skills_admin",
+    "prompt": "Update our company reorder playbook so orders above $1,000 require admin approval.",
+    "expectedTool": "update_reorder_playbook",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV23",
+    "category": "admin",
+    "prompt": "List all team members and roles in my company.",
+    "expectedTool": "list_company_members",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV24",
+    "category": "admin",
+    "prompt": "Show the last 10 entries from our security audit log.",
+    "expectedTool": "list_audit_log",
+    "expectedWidget": null
+  },
+  {
+    "id": "INV25",
+    "category": "multi_step_workflow",
+    "prompt": "Run our weekly reorder review: check low-stock SKUs, check open POs, and stage restock quantities in my PO draft without submitting yet.",
+    "expectedTool": "get_inventory_kpis",
+    "expectedWidget": "ui://stockroom-inv/inventory-kpi.html"
+  }
+]

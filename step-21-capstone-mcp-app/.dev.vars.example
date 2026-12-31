@@ -1,0 +1,6 @@
+# Local-only development variables (NEVER commit .dev.vars)
+BETTER_AUTH_SECRET=replace-with-32-byte-random-hex
+BETTER_AUTH_URL=http://127.0.0.1:8787
+REQUEST_STATE_SECRET=replace-with-32-byte-random-hex
+DATABASE_URL=postgresql://owner:password@host/neondb?sslmode=require
+CONNECTOR_DATABASE_URL=postgresql://stockroom_connector:password@host/neondb?sslmode=require
